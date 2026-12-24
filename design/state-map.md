@@ -137,3 +137,25 @@ bookings.”; the day schedule — “Could not load the day schedule.”.
 
 Empty states: for a student — “No windows this week. A teacher publishes windows in advance — check
 back later”; in the day schedule — “No windows on this day”.
+
+## 7. Temporary booking closure (draft)
+
+This is a draft for the homework, not a change to the current API. The open questions are in
+[`docs/product/PRD.md`](../docs/product/PRD.md#7-open-questions).
+
+- The student sees the window with the text “Booking closed” and the reason from the server.
+  There is no self-booking action. This is not a cancelled window. Do not guess its state from
+  `bookable = false` on all slots or take its reason from cancelled bookings.
+- Keep existing slot states separate. In section 1, show the actual reason from `blockReason`:
+  `NO_SHOW_LIMIT` and `TOO_LATE` should not have the same message.
+- After reopening, load the data again. Use `bookable` and `blockReason` as usual. Taken slots and
+  other restrictions still apply. The owner must decide what happens to existing bookings.
+  Do not show other students' names.
+- The teacher sees if booking is closed, enters a reason when closing it and can reopen it.
+  The exact permissions and allowed state changes need the owner's approval.
+- If a student tries to book after the window was closed, show the server error and reload the
+  window. Agree on the API fields and error code before adding new active states.
+
+Check both screens: close one window, see its reason, compare it with a cancelled window and other
+blocked slots, reopen it and check that another window is unchanged. Check keyboard access and use
+existing design tokens and components.

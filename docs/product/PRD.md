@@ -130,3 +130,24 @@ authorisation (D-12), multiple courses, delayed opening of booking.
    D-21: the threshold does not apply, but nobody books a slot that has started (`TOO_LATE`).
 5. ~~Does an active booking whose slot has already started block a new booking for the assignment?~~
    Closed by decision D-19: it does not.
+
+### Temporary booking closure (open questions)
+
+A teacher closes booking for one window and gives a reason. Students still see the window but
+cannot book it. After reopening, the usual rules apply. This is not cancellation. Bulk actions,
+notifications, approvals and moving bookings are out of scope.
+
+The current rules do not describe temporary closure. Questions for the owner:
+
+- Can teachers close and reopen any window or only their own? Can assistants do this too?
+- What happens to existing bookings? Can students still cancel them? Can hosts mark attendance?
+- Can a teacher still book a student while the window is closed (D-02, D-21)?
+- Can a cancelled or past window be closed or reopened? What if the same request is sent twice?
+- What makes a reason valid? Should the old reason be shown after reopening?
+- Which error should be returned if several booking rules apply? What if closing and booking happen at the same time?
+
+There are also two open changes: `openspec/changes/keep-window-cancel-reason` and
+`openspec/changes/day-schedule-shows-cancelled`. Check them before changing the reason or schedule.
+Their proposals are not approved rules for closing booking.
+
+The owner must answer these questions before implementation.

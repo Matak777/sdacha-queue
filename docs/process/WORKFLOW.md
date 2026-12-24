@@ -44,6 +44,22 @@ on its own.
    `release` — a changelog from commits and an AI draft of the notes. **The owner edits and
    publishes.**
 
+### Before changing a rule
+
+- Read the active reglament and `docs/product/owner-decisions.md`. Write down unanswered questions
+  in the issue or PRD. Do not start implementation until the owner answers. Drafts are fine, but
+  do not change the active spec or API contract based on guesses.
+- Give agents the approved requirements, relevant OpenSpec, state map and API contract.
+  `task_context` only returns cited reglament clauses, so read owner decisions and design files
+  directly. Check other open proposals in `openspec/changes/`. The reviewer needs the same context.
+- In `tasks.md`, write who does each task, which files they can edit, what it depends on and how
+  to check the result. Review the spec, design and API contract before writing code. Use the existing
+  version and generation checks if the contract changes.
+- `check_refs.py` checks references in the current specs, PRD and API. It does not check the meaning
+  of the rules, the spec delta or the state map. Check them manually against the acceptance scenarios.
+  Add tests before code, including wrong requests, outdated data and concurrent requests where needed.
+  The reviewer, not the AI, decides if the result meets the requirements.
+
 ## Rules for AI steps
 
 1. **Context follows the task, not the whole repository.** `tools/ai/context.py` assembles the
